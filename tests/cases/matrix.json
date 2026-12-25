@@ -1,0 +1,24 @@
+{
+  "project": "ev-bms-sim",
+  "ai_assisted": true,
+  "cases": [
+    {"id": "TC-UNIT-001", "req_id": "REQ-BMS-001", "title": "Over-temp just below threshold stays safe", "temp_c": 59.9, "expected_contactor": 1, "expected_fault_led": 0},
+    {"id": "TC-UNIT-002", "req_id": "REQ-BMS-001", "title": "Over-temp at exact threshold trips contactor", "temp_c": 60.0, "expected_contactor": 0, "expected_fault_led": 1},
+    {"id": "TC-UNIT-003", "req_id": "REQ-BMS-001", "title": "Over-temp above threshold latches fault", "temp_c": 68.5, "expected_contactor": 0, "expected_fault_led": 1},
+    {"id": "TC-UNIT-006", "req_id": "REQ-BMS-003", "title": "Cell delta at 250 mV allows charging", "delta_mv": 250, "charge_allowed": true},
+    {"id": "TC-UNIT-007", "req_id": "REQ-BMS-003", "title": "Cell delta at 251 mV inhibits charging", "delta_mv": 251, "charge_allowed": false},
+    {"id": "TC-UNIT-008", "req_id": "REQ-BMS-003", "title": "Cell delta spike during balance recovery", "delta_mv": 410, "charge_allowed": false},
+    {"id": "TC-UNIT-013", "req_id": "REQ-BMS-002", "title": "Fan off below 35 C", "temp_c": 34.0, "min_pwm": 0, "max_pwm": 0},
+    {"id": "TC-UNIT-014", "req_id": "REQ-BMS-002", "title": "Fan mid-band ramp at 45 C", "temp_c": 45.0, "min_pwm": 40, "max_pwm": 60},
+    {"id": "TC-UNIT-015", "req_id": "REQ-BMS-002", "title": "Fan full speed at 55 C", "temp_c": 55.0, "min_pwm": 100, "max_pwm": 100},
+    {"id": "TC-UNIT-016", "req_id": "REQ-BMS-002", "title": "Hysteresis prevents chatter near 45 C", "temp_c": 45.2, "min_pwm": 40, "max_pwm": 65},
+    {"id": "TC-INT-021", "req_id": "REQ-BMS-004", "title": "OPEN_WIRE thermistor does not map to 0 C", "fault": "OPEN_WIRE", "reject_zero_c": true},
+    {"id": "TC-INT-024", "req_id": "REQ-BMS-003", "title": "Imbalance during fast charge inhibits charge", "delta_mv": 320, "charge_allowed": false},
+    {"id": "TC-INT-025", "req_id": "REQ-BMS-004", "title": "STUCK_HIGH feedback triggers containment", "fault": "STUCK_HIGH", "reject_zero_c": true},
+    {"id": "TC-INT-028", "req_id": "REQ-BMS-004", "title": "BOUNCE_BURST on sensor channel contained", "fault": "BOUNCE_BURST", "reject_zero_c": true},
+    {"id": "TC-SYS-031", "req_id": "REQ-BMS-005", "title": "Cold start allows closed contactor after checks", "reset": true, "fault_active": false, "expected_contactor": 1},
+    {"id": "TC-SYS-033", "req_id": "REQ-BMS-001", "title": "Thermal soak drive cycle trips above 60 C", "temp_c": 62.0, "expected_contactor": 0, "expected_fault_led": 1},
+    {"id": "TC-SYS-038", "req_id": "REQ-BMS-005", "title": "Reset blocked while fault remains active", "reset": true, "fault_active": true, "expected_contactor": 0},
+    {"id": "TC-SYS-039", "req_id": "REQ-BMS-004", "title": "OUT_OF_RANGE ADC reading contained", "fault": "OUT_OF_RANGE", "reject_zero_c": true}
+  ]
+}
