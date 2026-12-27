@@ -1,0 +1,20 @@
+name: High-Level C BMS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GCC & Make
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+      - name: Run C test suite
+        run: make test
+      - name: Run AddressSanitizer & UBSan
+        run: make san
+      - name: Clean build artifacts
+        run: make clean
