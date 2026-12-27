@@ -23,3 +23,7 @@ san: $(TEST_SRCS) include/bms_types.h include/bms_core.h
 
 clean:
 	rm -rf build
+
+.PHONY: trace
+trace:
+	./scripts/check_traceability.sh

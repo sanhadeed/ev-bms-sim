@@ -1,3 +1,4 @@
+/* REQ-001 REQ-002 REQ-003: High-level state machine, debounced faults, latching */
 #include "bms_core.h"
 
 #define CELL_MIN_MV 2500U

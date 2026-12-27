@@ -19,7 +19,7 @@ static void step_n(bms_ctx_t *ctx, const bms_telemetry_t *t, uint32_t n) {
     }
 }
 
-static void test_nominal_progression_and_shutdown(void) {
+/* REQ-001 */ static void test_nominal_progression_and_shutdown(void) {
     bms_ctx_t ctx;
     bms_telemetry_t t;
     bms_init(&ctx);
@@ -40,7 +40,7 @@ static void test_nominal_progression_and_shutdown(void) {
     assert(!ctx.hv_permitted);
 }
 
-static void test_open_wire_debounce_latch_and_clear(void) {
+/* REQ-003 */ static void test_open_wire_debounce_latch_and_clear(void) {
     bms_ctx_t ctx;
     bms_telemetry_t t;
     bms_init(&ctx);
@@ -65,7 +65,7 @@ static void test_open_wire_debounce_latch_and_clear(void) {
     assert(ctx.state == BMS_STATE_INIT);
 }
 
-static void test_fault_classification_matrix(void) {
+/* REQ-002 */ static void test_fault_classification_matrix(void) {
     bms_ctx_t ctx;
     bms_telemetry_t t;
 
