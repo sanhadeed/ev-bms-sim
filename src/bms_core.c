@@ -7,13 +7,12 @@
 #define CELL_MAX_IMBALANCE_MV 250U
 #define TEMP_MAX_DECIDEG_C 600 /* 60.0 C */
 
-static bool drive_requested = false;
-
 void bms_init(bms_ctx_t *ctx) {
     if (!ctx) {
         return;
     }
     ctx->state = BMS_STATE_INIT;
+    ctx->drive_requested = false;
     ctx->hv_permitted = false;
     ctx->active_faults = BMS_FAULT_NONE;
     ctx->latched_faults = BMS_FAULT_NONE;
@@ -25,14 +24,13 @@ void bms_init(bms_ctx_t *ctx) {
     for (uint8_t i = 0U; i < BMS_CELL_COUNT; ++i) {
         ctx->cell_debounce[i] = 0U;
     }
-    drive_requested = false;
 }
 
 void bms_set_drive_request(bms_ctx_t *ctx, bool enable_hv) {
     if (!ctx) {
         return;
     }
-    drive_requested = enable_hv;
+    ctx->drive_requested = enable_hv;
 }
 
 void bms_clear_faults(bms_ctx_t *ctx, bool conditions_nominal) {
@@ -136,13 +134,13 @@ void bms_step(bms_ctx_t *ctx, const bms_telemetry_t *t) {
     switch (ctx->state) {
         case BMS_STATE_INIT:
             ctx->hv_permitted = false;
-            if (drive_requested) {
+            if (ctx->drive_requested) {
                 ctx->state = BMS_STATE_PRECHARGE;
             }
             break;
         case BMS_STATE_PRECHARGE:
             ctx->hv_permitted = false;
-            if (!drive_requested) {
+            if (!ctx->drive_requested) {
                 ctx->state = BMS_STATE_SHUTDOWN;
             } else if (ctx->step_count >= 2U) {
                 ctx->state = BMS_STATE_HV_ACTIVE;
@@ -150,8 +148,8 @@ void bms_step(bms_ctx_t *ctx, const bms_telemetry_t *t) {
             }
             break;
         case BMS_STATE_HV_ACTIVE:
-            ctx->hv_permitted = drive_requested;
-            if (!drive_requested) {
+            ctx->hv_permitted = ctx->drive_requested;
+            if (!ctx->drive_requested) {
                 ctx->state = BMS_STATE_SHUTDOWN;
                 ctx->hv_permitted = false;
             }
@@ -161,7 +159,7 @@ void bms_step(bms_ctx_t *ctx, const bms_telemetry_t *t) {
             break;
         case BMS_STATE_SHUTDOWN:
             ctx->hv_permitted = false;
-            if (drive_requested) {
+            if (ctx->drive_requested) {
                 ctx->state = BMS_STATE_INIT;
             }
             break;

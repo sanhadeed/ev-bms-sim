@@ -36,6 +36,7 @@ typedef struct {
 
 typedef struct {
     bms_state_t state;
+    bool drive_requested;
     bool hv_permitted;
     uint32_t active_faults;
     uint32_t latched_faults;
